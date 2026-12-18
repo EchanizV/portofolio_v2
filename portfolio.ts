@@ -59,6 +59,15 @@ export const projects: Project[] = [
       "Comment aider une équipe en salle à suivre ses réservations pendant le service ? J’ai conçu un projet de logiciel de réservation pour un restaurant, avec une interface de bureau en JavaFX et une logique métier en Java.",
     tools: ["Java", "JavaFX"],
   },
+  {
+    title: "Esport Empire",
+    type: "Site web",
+    image: "/images/empire_esport.png",
+    description:
+      "J’ai développé un jeu de gestion d'équipe esport, avec une interface en Angular et un back en Node.js.",
+    tools: ["Angular", "Nest.js", "PostgreSQL","Tailwind CSS"],
+    source: "https://github.com/EchanizV/esport_empire",
+    }
 ];
 
 export const skills = [
