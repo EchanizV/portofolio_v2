@@ -20,20 +20,14 @@ export type Project = {
   title: string;
   type: string;
   image: string;
+  isLogo?: boolean;
   description: string;
   tools: string[];
+  url?: string;
   source?: string;
 };
 
 export const projects: Project[] = [
-  /*{
-    title: "Innofab",
-    type: "Refonte web",
-    image: "/images/innofab.webp",
-    description:
-      "À Castres, le fablab Innofab met des outils de fabrication numérique à la disposition du public. En équipe, j’ai participé à la refonte complète de son site, de la structure des pages en PHP aux interactions en JavaScript.",
-    tools: ["PHP", "JavaScript", "HTML", "CSS"],
-  },*/
   {
     title: "Blue Lagoon",
     type: "Application web",
@@ -63,10 +57,21 @@ export const projects: Project[] = [
     title: "Esport Empire",
     type: "Site web",
     image: "/images/empire_esport.png",
-    description: "J’ai développé un jeu de gestion d'équipe esport, avec une interface en Angular et un back en Node.js.",
-    tools: ["Angular", "Nest.js", "PostgreSQL","Tailwind CSS"],
+    isLogo: true,
+    description:
+      "J’ai développé un jeu de gestion d'équipe esport, avec une interface en Angular et un back en Node.js.",
+    tools: ["Angular", "Nest.js", "PostgreSQL", "Tailwind CSS"],
+    url: "https://esport-empire.onrender.com/",
     source: "https://github.com/EchanizV/esport_empire",
-    }
+  },
+  {
+    title: "Innofab",
+    type: "Refonte web",
+    image: "/images/innofab.webp",
+    description:
+      "À Castres, le fablab Innofab met des outils de fabrication numérique à la disposition du public. En équipe, j’ai participé à la refonte complète de son site, de la structure des pages en PHP aux interactions en JavaScript.",
+    tools: ["PHP", "JavaScript", "HTML", "CSS"],
+  },
 ];
 
 export const skills = [
