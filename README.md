@@ -15,11 +15,24 @@ Ouvrir [localhost:3000](http://localhost:3000). Aucune clé d’API ou base de d
 
 ## Personnaliser le portfolio
 
-- Modifier le profil, les coordonnées, la biographie, les projets et les compétences dans `portfolio.ts`. Un projet peut comporter un lien `source` vers un dépôt public.
+- Modifier le profil, les coordonnées, la biographie, les projets et les compétences dans `portfolio.ts`.
 - Remplacer les illustrations dans `public/images/`. Garder un fond transparent et un format carré pour l’avatar. Les visuels actuels ont été générés pour illustrer les thèmes des projets.
 - Changer les couleurs ou les espacements dans `app/globals.css`. Le site s’ouvre en thème clair et mémorise le thème choisi dans le navigateur.
 - Actualiser le visuel de partage dans `app/opengraph-image.jpg` (1 200 × 630 pixels) et son texte alternatif dans `app/opengraph-image.alt.txt` après un changement de nom ou de métier.
 - Le contact utilise un lien e-mail et un bouton de copie. L’horloge affiche l’heure du fuseau Europe/Paris.
+
+### Présenter les projets
+
+L’ordre des objets du tableau `projects` détermine celui des cartes. Au-delà de quatre projets, la grille devient un carrousel que l’on peut parcourir avec les boutons, les flèches du clavier ou un balayage horizontal. La vue liste affiche toujours tous les projets.
+
+Dans chaque fiche, `url` affiche le bouton « Voir le site » et `source` ajoute le lien GitHub. Ces deux champs sont indépendants et facultatifs. Pour ajouter les deux liens, suivre l’exemple d’Esport Empire dans `portfolio.ts`.
+
+```ts
+url: "https://esport-empire.onrender.com/",
+source: "https://github.com/EchanizV/esport_empire",
+```
+
+Pour afficher un logo en entier dans la carte et la fiche, ajouter `isLogo: true` au projet.
 
 ## Vérifier la version de production
 

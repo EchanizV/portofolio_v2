@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, LayoutGrid, List, X } from "lucide-react";
 import Image from "next/image";
 import { projects } from "@/portfolio";
+import { GRID_LIMIT, ProjectCarousel } from "./project-carousel";
 import { FolderIcon } from "./art";
 
 export function Projects() {
@@ -22,6 +23,48 @@ export function Projects() {
     setIndex((i) => (i + step + projects.length) % projects.length);
     modal.current?.scrollTo(0, 0);
   }
+
+  if (!project) {
+    return (
+      <section id="projets" className="wrap section">
+        <h2>
+          <FolderIcon />
+          Mes projets
+        </h2>
+        <p>Les projets seront bientôt disponibles.</p>
+      </section>
+    );
+  }
+
+  const cards = projects.map((entry, i) => (
+    <li key={entry.title}>
+      <button
+        type="button"
+        className="project-card"
+        aria-haspopup="dialog"
+        onClick={() => openProject(i)}
+      >
+        <span className="project-cover">
+          <Image
+            src={entry.image}
+            data-logo={entry.isLogo}
+            alt=""
+            width={764}
+            height={508}
+            unoptimized
+          />
+        </span>
+        <span className="project-text">
+          <strong>{entry.title}</strong>
+          <span>{entry.type}</span>
+        </span>
+        {list && <span className="list-tools">{entry.tools.join(" · ")}</span>}
+        <span className="round open-icon">
+          <ArrowUpRight size={18} />
+        </span>
+      </button>
+    </li>
+  ));
 
   return (
     <section id="projets" className="wrap section" aria-labelledby="projects-heading">
@@ -51,30 +94,11 @@ export function Projects() {
           </button>
         </div>
       </div>
-      <ul className={"project-cards " + (list ? "list" : "grid")}>
-        {projects.map((entry, i) => (
-          <li key={entry.title}>
-            <button
-              type="button"
-              className="project-card"
-              aria-haspopup="dialog"
-              onClick={() => openProject(i)}
-            >
-              <span className="project-cover">
-                <Image src={entry.image} alt="" width={764} height={508} unoptimized />
-              </span>
-              <span className="project-text">
-                <strong>{entry.title}</strong>
-                <span>{entry.type}</span>
-              </span>
-              {list && <span className="list-tools">{entry.tools.join(" · ")}</span>}
-              <span className="round open-icon">
-                <ArrowUpRight size={18} />
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {!list && projects.length > GRID_LIMIT ? (
+        <ProjectCarousel>{cards}</ProjectCarousel>
+      ) : (
+        <ul className={"project-cards " + (list ? "list" : "grid")}>{cards}</ul>
+      )}
       <dialog
         className="project-modal"
         ref={modal}
@@ -99,6 +123,7 @@ export function Projects() {
           <Image
             className="modal-image"
             src={project.image}
+            data-logo={project.isLogo}
             alt=""
             width={764}
             height={508}
@@ -113,15 +138,29 @@ export function Projects() {
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
-            {project.source && (
-              <a
-                className="text-link"
-                href={project.source}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Voir le code sur GitHub <ArrowUpRight size={16} />
-              </a>
+            {(project.url || project.source) && (
+              <div className="project-links">
+                {project.url && (
+                  <a
+                    className="button primary"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Voir le site <ArrowUpRight size={17} />
+                  </a>
+                )}
+                {project.source && (
+                  <a
+                    className="text-link"
+                    href={project.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Voir le code sur GitHub <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
             )}
           </div>
           <div className="controls">
